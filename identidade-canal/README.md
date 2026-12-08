@@ -19,3 +19,9 @@ python3 scripts/build_youtube.py   # foto de perfil e banner
 - `png/banner-guias-conferencia.png`: o banner com as áreas de recorte marcadas; serve só para conferir, não suba este
 
 Logo escolhido: **variação C** (`svg/logo-c-vertical.svg`).
+
+## Guia "Terço Meditado em 7 Dias"
+
+- `guia/terco-meditado-7-dias.pdf`: PDF A4 pronto para imprimir ou enviar (12 páginas)
+- `guia/terco-meditado-7-dias.html`: mesma versão em HTML, com as fontes embutidas
+- `guia/conteudo.py`: o texto do guia; edite aqui e rode `python3 guia/build_guia.py`
