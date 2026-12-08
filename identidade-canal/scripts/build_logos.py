@@ -21,8 +21,8 @@ INK = "#1E1A1A"      # textos
 RAY_RED = "#D98C92"  # raio vermelho claro (abstrato)
 RAY_BLUE = "#BCD2DE" # raio azul muito pálido (abstrato)
 
-NAME_TOP = "PELA SUA"
-NAME_MAIN = "Dolorosa Paixão"
+# Nome do canal: "Altar de Casa" (@altardecasa). O "de" vai em itálico vermelho.
+NAME = [("Altar ", "cormorant-600", INK), ("de", "cormorant-600i", RED), (" Casa", "cormorant-600", INK)]
 TAGLINE = "oração e formação na fé católica"
 
 
@@ -87,6 +87,20 @@ def svg_doc(w, h, body, bg=CREAM):
             f'viewBox="0 0 {w} {h}">{bg_rect}{body}</svg>')
 
 
+def name_width(size):
+    return sum(measure(t, f, size) for t, f, _ in NAME)
+
+
+def name_path(size, x, y, anchor="start"):
+    if anchor == "middle":
+        x -= name_width(size) / 2
+    out = []
+    for t, f, c in NAME:
+        out.append(text_path(t, f, size, x, y, fill=c))
+        x += measure(t, f, size)
+    return "".join(out)
+
+
 def divider(cx, y, half, color=GOLD):
     return (f'<g fill="{color}"><rect x="{cx - half}" y="{y - 0.75}" width="{half - 9}" height="1.5"/>'
             f'<rect x="{cx + 9}" y="{y - 0.75}" width="{half - 9}" height="1.5"/>'
@@ -104,12 +118,11 @@ def logo_horizontal(bg=CREAM):
     sym_size = 240
     body = [symbol("b", 30, 30, sym_size / 200)]
     x = 30 + sym_size + 44
-    main_size = 92
-    main_w = measure(NAME_MAIN, "cormorant-600", main_size)
-    body.append(text_path(NAME_TOP, "cormorant-700", 30, x + 3, 112, tracking=0.32, fill=RED))
-    body.append(text_path(NAME_MAIN, "cormorant-600", main_size, x, 190, fill=INK))
-    body.append(f'<rect x="{x + 3}" y="214" width="56" height="1.6" fill="{GOLD}"/>')
-    body.append(text_path(TAGLINE, "cormorant-500i", 30, x + 72, 224, fill=INK,
+    main_size = 112
+    main_w = name_width(main_size)
+    body.append(name_path(main_size, x, 170))
+    body.append(f'<rect x="{x + 4}" y="214" width="56" height="1.6" fill="{GOLD}"/>')
+    body.append(text_path(TAGLINE, "cormorant-500i", 32, x + 74, 224, fill=INK,
                           extra='opacity="0.78"'))
     w = int(x + main_w + 50)
     return svg_doc(w, h, "".join(body), bg)
@@ -117,15 +130,13 @@ def logo_horizontal(bg=CREAM):
 
 # ---------- variação C: símbolo + nome embaixo ----------
 def logo_stacked(bg=CREAM):
-    w, h = 720, 700
+    w, h = 720, 680
     cx = w / 2
     sym_size = 330
     body = [symbol("c", cx - sym_size / 2, 40, sym_size / 200)]
-    body.append(text_path(NAME_TOP, "cormorant-700", 34, cx, 440, anchor="middle",
-                          tracking=0.36, fill=RED))
-    body.append(text_path(NAME_MAIN, "cormorant-600", 96, cx, 530, anchor="middle", fill=INK))
-    body.append(divider(cx, 580, 120))
-    body.append(text_path(TAGLINE, "cormorant-500i", 34, cx, 638, anchor="middle", fill=INK,
+    body.append(name_path(120, cx, 510, anchor="middle"))
+    body.append(divider(cx, 565, 120))
+    body.append(text_path(TAGLINE, "cormorant-500i", 34, cx, 625, anchor="middle", fill=INK,
                           extra='opacity="0.78"'))
     return svg_doc(w, h, "".join(body), bg)
 

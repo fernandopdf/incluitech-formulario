@@ -15,6 +15,7 @@ FONT_FILES = {
     "cormorant-500": FONTS / "cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff",
     "cormorant-600": FONTS / "cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff",
     "cormorant-700": FONTS / "cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff",
+    "cormorant-600i": FONTS / "cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff",
     "cormorant-500i": FONTS / "cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff",
     "inter-500": FONTS / "inter/files/inter-latin-500-normal.woff",
     "inter-600": FONTS / "inter/files/inter-latin-600-normal.woff",
